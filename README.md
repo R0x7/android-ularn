@@ -49,7 +49,9 @@ Requires Android 7.0+ (API 24). Builds for arm64-v8a, armeabi-v7a and x86_64.
   has *Switch to landscape / portrait*. In landscape the map fits between your
   side controls (toggle in Settings).
 - **Prompts:** whenever the game asks a question (y/n, pick an item, a store
-  menu, how much gold), buttons for the valid answers appear under the map.
+  menu, how much gold), buttons for the valid answers appear under the map,
+  named after what they do (*Take*, *Go up*, *Fighter's Training I*) rather
+  than the key they send.
   Tap a text page (inventory, help, scores) to continue.
 - **Text pages** (help, shops, bank, scores) are laid out for an 80-column
   terminal. When a page is too wide to read on your screen (a phone held
