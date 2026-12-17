@@ -17,7 +17,12 @@ android {
         versionName = "2.2 (Ularn 1.6.3a)"
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            // -Pularn.abis=x86_64 (comma-separated) limits a local build to
+            // fewer ABIs: the NDK build is the slow part.
+            val abis = (project.findProperty("ularn.abis") as String?)
+                ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
+                ?: listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            abiFilters += abis
         }
         externalNativeBuild {
             cmake {

@@ -4,6 +4,7 @@ app/build/
 app/.cxx/
 local.properties
 .idea/
+.claude/
 *.iml
 captures/
 .externalNativeBuild/

@@ -19,6 +19,7 @@ install the NDK and CMake 3.22.1 if missing), then Run ▶ on a device.
 ```
 ./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # build and install on a connected device
+./gradlew assembleDebug -Pularn.abis=x86_64   # one ABI only: a faster local build
 ```
 
 **Just want to install it:** on your phone, open
