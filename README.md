@@ -79,7 +79,8 @@ Requires Android 7.0+ (API 24). Builds for arm64-v8a, armeabi-v7a and x86_64.
   effects, the level overview and your inventory; it follows fold/unfold and
   split screen (toggle in Settings).
 - **Hardware / Bluetooth keyboards** work directly; arrow keys and the numpad
-  move (toggle in Settings).
+  move (toggle in Settings), and Ctrl +, Ctrl - and Ctrl 0 zoom the map in,
+  out and back to automatic.
 - **Save slots:** the start screen lists your slots with each character's
   name, level, depth and when it was last played. Tap a slot to continue it,
   resume its checkpoint, start a new game in it, rename, delete, or export it
