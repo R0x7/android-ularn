@@ -635,31 +635,39 @@ class MainActivity : Activity(), ControlsOverlay.Listener {
             if (startScroll.visibility != View.VISIBLE) showStartPanel(true) else finish()
             return
         }
-        val items = arrayOf(
-            if (keyboardShown) "Hide keyboard" else "Show keyboard",
-            if (landscape) "Switch to portrait" else "Switch to landscape",
-            "Edit controls",
-            "Settings",
-            "Game help (?)",
-            "Save game & quit",
-            "Leave (resume from checkpoint later)",
-            "Statistics & achievements",
-        )
-        AlertDialog.Builder(this).setItems(items) { _, which ->
-            when (which) {
-                0 -> setKeyboard(!keyboardShown)
-                1 -> toggleOrientation()
-                2 -> startEditing()
-                3 -> showSettings()
-                4 -> session.send(byteArrayOf('?'.code.toByte()))
-                5 -> { quitAfterExit = true; session.send(byteArrayOf('S'.code.toByte())) }
-                6 -> AlertDialog.Builder(this)
+        // Label -> action, so features can append entries without index juggling.
+        val items = mutableListOf<Pair<String, () -> Unit>>(
+            (if (keyboardShown) "Hide keyboard" else "Show keyboard") to { setKeyboard(!keyboardShown) },
+            (if (landscape) "Switch to portrait" else "Switch to landscape") to { toggleOrientation() },
+            "Edit controls" to { startEditing() },
+            "Settings" to { showSettings() },
+            "Game help (?)" to { session.send(byteArrayOf('?'.code.toByte())) },
+            "Message log" to { showMessageLog() },
+            "Save game & quit" to { quitAfterExit = true; session.send(byteArrayOf('S'.code.toByte())) },
+            "Leave (resume from checkpoint later)" to {
+                AlertDialog.Builder(this)
                     .setMessage("Leave now? The game is checkpointed, so \"Resume from checkpoint\" picks up from here (or from your last few moves if you're in the middle of a menu).")
                     .setPositiveButton("Leave") { _, _ -> quitAfterExit = true; session.leave() }
                     .setNegativeButton("Cancel", null).show()
-                7 -> StatsDialog.show(this, tracker.book)
-            }
+            },
+            "Statistics & achievements" to { StatsDialog.show(this, tracker.book) },
+        )
+        AlertDialog.Builder(this).setItems(items.map { it.first }.toTypedArray()) { _, which ->
+            items[which].second()
         }.show()
+    }
+
+    /** The game's recent messages, newest at the bottom, for anything that scrolled off. */
+    private fun showMessageLog() {
+        val lines = announcer.history
+        val text = TextView(this).apply {
+            text = if (lines.isEmpty()) "No messages yet this game." else lines.joinToString("\n")
+            setTextIsSelectable(true)
+            setPadding(dp(20), dp(8), dp(20), dp(8))
+        }
+        val scroll = ScrollView(this).apply { addView(text) }
+        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        AlertDialog.Builder(this).setTitle("Message log").setView(scroll).setPositiveButton("OK", null).show()
     }
 
     // ----------------------------------------------------------- settings
