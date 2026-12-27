@@ -99,6 +99,7 @@ class MainActivity : Activity(), ControlsOverlay.Listener {
             onInput = { if (session.isRunning) session.send(it) }
             onIdleTap = { if (!session.isRunning) showStartPanel(true) }
             onToggleKeyboard = { setKeyboard(!keyboardShown) }
+            onMessagesLongPress = { showMessageLog() }
             onZoomChanged = { settings.tileDp = it }
         }
         overlay = ControlsOverlay(this).apply { listener = this@MainActivity }
